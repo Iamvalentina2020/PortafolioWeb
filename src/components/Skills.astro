@@ -1,0 +1,425 @@
+---
+import '../styles/lego-animations.css';
+---
+<section class="skills lego-card lego-block glow-effect">
+  <h2 class="headline-premium lego-block">� Competencias y Habilidades �</h2>
+  <div class="skills__grid lego-build-sequence">
+    
+    <div class="skill-card lego-block strawberry-neomorphic">
+      <div class="skill-image-container">
+        <div class="skill-emoji">📱</div>
+      </div>
+      <div class="skill-content">
+        <h3>Marketing Digital</h3>
+        <p>Estrategias de comunicación y redes sociales</p>
+      </div>
+      <div class="skill-accent"></div>
+    </div>
+
+    <div class="skill-card lego-block strawberry-neomorphic">
+      <div class="skill-image-container">
+        <div class="skill-emoji">🎨</div>
+      </div>
+      <div class="skill-content">
+        <h3>Diseño Gráfico</h3>
+        <p>Creación visual con Canva y herramientas digitales</p>
+      </div>
+      <div class="skill-accent"></div>
+    </div>
+
+    <div class="skill-card lego-block strawberry-neomorphic">
+      <div class="skill-image-container">
+        <div class="skill-emoji">🎥</div>
+      </div>
+      <div class="skill-content">
+        <h3>Edición de Video</h3>
+        <p>Producción audiovisual y contenido multimedia</p>
+      </div>
+      <div class="skill-accent"></div>
+    </div>
+
+    <div class="skill-card lego-block strawberry-neomorphic">
+      <div class="skill-image-container">
+        <div class="skill-emoji">💻</div>
+      </div>
+      <div class="skill-content">
+        <h3>HTML & CSS</h3>
+        <p>Fundamentos de desarrollo web</p>
+      </div>
+      <div class="skill-accent"></div>
+    </div>
+
+    <div class="skill-card lego-block strawberry-neomorphic">
+      <div class="skill-image-container">
+        <div class="skill-emoji">📸</div>
+      </div>
+      <div class="skill-content">
+        <h3>Fotografía</h3>
+        <p>Captura y composición visual</p>
+      </div>
+      <div class="skill-accent"></div>
+    </div>
+
+    <div class="skill-card lego-block strawberry-neomorphic">
+      <div class="skill-image-container">
+        <div class="skill-emoji">👥</div>
+      </div>
+      <div class="skill-content">
+        <h3>Liderazgo</h3>
+        <p>Trabajo en equipo y gestión de proyectos</p>
+      </div>
+      <div class="skill-accent"></div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  // Usar AnimeJS desde CDN
+  const script = document.createElement('script');
+  script.src = 'https://animejs.com/lib/anime.min.js';
+  script.onload = function() {
+    initSkillsAnimations();
+  };
+  document.head.appendChild(script);
+
+  function initSkillsAnimations() {
+    // @ts-ignore
+    const anime = window.anime;
+
+    // Primero hacer los elementos listos para construir
+    const skillBlocks = document.querySelectorAll('.skills .lego-block');
+    skillBlocks.forEach(block => {
+      block.classList.add('ready-to-build');
+    });
+
+    // Observar cuando la sección entra en vista
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          // Animación de construcción LEGO
+          const skillBlocks = entry.target.querySelectorAll('.lego-block');
+          
+          skillBlocks.forEach((block, index) => {
+            setTimeout(() => {
+              block.classList.remove('ready-to-build');
+              block.classList.add('build-in', 'lego-snap');
+            }, index * 150);
+          });
+
+          // Animación estilo pastel de fresa
+          if (anime) {
+            anime({
+              targets: '.skill-card',
+              opacity: [0, 1],
+              scale: [0.5, 1],
+              translateY: [100, 0],
+              rotateZ: [10, 0],
+              duration: 1000,
+              easing: 'easeOutElastic(1, .8)',
+              delay: anime.stagger(200, {start: 500})
+            });
+
+            // Animación de las fresas
+            anime({
+              targets: '.strawberry-decoration',
+              rotateZ: [0, 360],
+              scale: [0, 1],
+              duration: 800,
+              easing: 'easeOutBounce',
+              delay: anime.stagger(300, {start: 800})
+            });
+          }
+
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    const skillsSection = document.querySelector('.skills');
+    if (skillsSection) {
+      observer.observe(skillsSection);
+    }
+  }
+  
+  document.head.appendChild(script);
+</script>
+
+<style>
+.skills {
+  max-width: 1200px;
+  margin: 4rem auto;
+  padding: 4rem 3rem;
+  position: relative;
+  background: linear-gradient(135deg, 
+    #fce4ec 0%,    /* Rosa muy suave */
+    #f3e5f5 25%,   /* Lavanda cremosa */
+    #e8f5e8 50%,   /* Verde menta muy suave */
+    #fff3e0 75%,   /* Durazno cremoso */
+    #fce4ec 100%   /* Rosa suave otra vez */
+  );
+  border-radius: 40px;
+  box-shadow: 
+    20px 20px 60px rgba(233, 30, 99, 0.1),
+    -20px -20px 60px rgba(255, 255, 255, 0.8),
+    inset 8px 8px 16px rgba(233, 30, 99, 0.05);
+  overflow: hidden;
+}
+
+.skills::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 182, 193, 0.1) 0%, transparent 50%),
+               radial-gradient(circle at 70% 70%, rgba(255, 105, 180, 0.08) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.skills h2 {
+  text-align: center;
+  margin-bottom: 4rem;
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 800;
+  color: #ad1457;
+  text-shadow: 
+    2px 2px 4px rgba(255, 255, 255, 0.8),
+    0 0 20px rgba(233, 30, 99, 0.2);
+  position: relative;
+  z-index: 2;
+  letter-spacing: -0.02em;
+}
+
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 3rem;
+  position: relative;
+  z-index: 2;
+}
+
+.skill-card {
+  background: linear-gradient(145deg, 
+    #fce4ec 0%,
+    #f8bbd9 30%,
+    #f48fb1 70%,
+    #ec407a 100%
+  );
+  border-radius: 24px;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  cursor: pointer;
+  
+  /* Neuromorfismo pastel de fresa */
+  box-shadow: 
+    12px 12px 24px rgba(233, 30, 99, 0.15),
+    -12px -12px 24px rgba(255, 255, 255, 0.9),
+    inset 2px 2px 5px rgba(255, 255, 255, 0.3),
+    inset -2px -2px 5px rgba(233, 30, 99, 0.1);
+  
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.skill-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 
+    16px 16px 32px rgba(233, 30, 99, 0.2),
+    -16px -16px 32px rgba(255, 255, 255, 0.9),
+    inset 3px 3px 8px rgba(255, 255, 255, 0.4),
+    inset -3px -3px 8px rgba(233, 30, 99, 0.15);
+}
+
+.skill-image-container {
+  width: 100%;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(252, 228, 236, 0.8) 100%
+  );
+  border-radius: 24px 24px 0 0;
+  position: relative;
+  overflow: hidden;
+  
+  /* Neuromorfismo interno */
+  box-shadow: 
+    inset 8px 8px 16px rgba(233, 30, 99, 0.08),
+    inset -8px -8px 16px rgba(255, 255, 255, 0.8);
+}
+
+.skill-image-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, 
+    transparent 30%, 
+    rgba(255, 255, 255, 0.1) 50%, 
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.skill-card:hover .skill-image-container::before {
+  transform: translateX(100%);
+}
+
+.skill-image {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  filter: drop-shadow(2px 2px 8px rgba(233, 30, 99, 0.2));
+  transition: all 0.3s ease;
+}
+
+.skill-emoji {
+  font-size: 4rem;
+  filter: drop-shadow(2px 2px 8px rgba(233, 30, 99, 0.2));
+  transition: all 0.3s ease;
+}
+
+.skill-card:hover .skill-image,
+.skill-card:hover .skill-emoji {
+  transform: scale(1.1) rotateY(15deg);
+  filter: drop-shadow(4px 4px 12px rgba(233, 30, 99, 0.3));
+}
+
+.skill-content {
+  padding: 2rem 2rem 2.5rem;
+  text-align: center;
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(252, 228, 236, 0.7) 100%
+  );
+  position: relative;
+}
+
+.skill-content h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ad1457;
+  margin-bottom: 0.8rem;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+  letter-spacing: -0.01em;
+}
+
+.skill-content p {
+  font-size: 1rem;
+  color: #6a1b9a;
+  font-weight: 500;
+  margin: 0;
+  opacity: 0.8;
+  line-height: 1.5;
+}
+
+.skill-accent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, 
+    #e91e63 0%,
+    #ff4081 50%,
+    #e91e63 100%
+  );
+  border-radius: 0 0 24px 24px;
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.skill-card:hover .skill-accent {
+  transform: scaleX(1);
+}
+
+/* Efecto de resplandor suave */
+.skill-card::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, 
+    #e91e63, #ff4081, #e91e63, #ff4081
+  );
+  border-radius: 26px;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.skill-card:hover::after {
+  opacity: 0.3;
+}
+
+@media (max-width: 768px) {
+  .skills {
+    padding: 3rem 1.5rem;
+    margin: 2rem 1rem;
+    border-radius: 30px;
+  }
+  
+  .skills h2 {
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+  }
+  
+  .skills__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .skill-card {
+    border-radius: 20px;
+  }
+  
+  .skill-image-container {
+    height: 160px;
+    border-radius: 20px 20px 0 0;
+  }
+  
+  .skill-image {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .skill-content {
+    padding: 1.5rem 1.5rem 2rem;
+  }
+  
+  .skill-content h3 {
+    font-size: 1.2rem;
+  }
+  
+  .skill-content p {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .skills__grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .skill-image-container {
+    height: 140px;
+  }
+  
+  .skill-image {
+    width: 50px;
+    height: 50px;
+  }
+}
+</style>

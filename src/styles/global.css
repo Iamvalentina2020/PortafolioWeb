@@ -1,0 +1,332 @@
+/* Variables CSS - Tema Pastel de Fresa */
+:root {
+  /* Colores principales pastel de fresa */
+  --color-primary: #e91e63;
+  --color-secondary: #ad1457;
+  --color-accent: #ff4081;
+  --color-tertiary: #f8bbd9;
+  
+  /* Fondos neuromórficos pastel */
+  --color-bg: #fce4ec;
+  --color-bg-dark: #f3e5f5;
+  --color-bg-secondary: #fff3e0;
+  --color-bg-card: #ffffff;
+  
+  /* Texto en tonos compatibles */
+  --color-text: #4a148c;
+  --color-text-secondary: #6a1b9a;
+  --color-text-muted: #8e24aa;
+  
+  /* Tipografía */
+  --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --border-radius: 24px;
+  --transition-fast: 0.2s;
+  --transition-slow: 0.5s;
+  
+  /* Sombras neuromórficas pastel de fresa */
+  --neu-shadow: 
+    12px 12px 24px rgba(233, 30, 99, 0.15),
+    -12px -12px 24px rgba(255, 255, 255, 0.9);
+  --neu-shadow-inset: 
+    inset 8px 8px 16px rgba(233, 30, 99, 0.08),
+    inset -8px -8px 16px rgba(255, 255, 255, 0.8);
+  --neu-shadow-hover: 
+    16px 16px 32px rgba(233, 30, 99, 0.2),
+    -16px -16px 32px rgba(255, 255, 255, 0.9);
+  --neu-shadow-light: 2px 2px 8px rgba(255, 255, 255, 0.9);
+  --neu-shadow-dark: 2px 2px 8px rgba(233, 30, 99, 0.1);
+}
+
+/* Estilos iniciales para animaciones */
+.animate-title,
+.animate-subtitle,
+.animate-desc,
+.animate-cta,
+.animate-img,
+.animate-skills-title,
+.skill-item,
+.animate-projects-title,
+.animate-project {
+  opacity: 1;
+}
+
+body {
+  background: linear-gradient(135deg, 
+    #fce4ec 0%,    /* Rosa muy suave */
+    #f3e5f5 25%,   /* Lavanda cremosa */
+    #e8f5e8 50%,   /* Verde menta muy suave */
+    #fff3e0 75%,   /* Durazno cremoso */
+    #fce4ec 100%   /* Rosa suave otra vez */
+  );
+  background-attachment: fixed;
+  color: var(--color-text);
+  font-family: var(--font-main);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  line-height: 1.6;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Patrón de fondo sutil */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(255, 182, 193, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(255, 105, 180, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 40% 60%, rgba(252, 228, 236, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-secondary);
+  font-family: var(--font-main);
+  font-weight: 700;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+  letter-spacing: -0.02em;
+}
+
+p {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+button {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  color: #fff;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 1rem 2rem;
+  cursor: pointer;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: var(--neu-shadow);
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.6s ease;
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: var(--neu-shadow-hover);
+}
+
+button:hover::before {
+  left: 100%;
+}
+
+/* Neuromorfismo pastel de fresa para tarjetas y contenedores */
+.neuromorph {
+  background: linear-gradient(145deg, 
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(252, 228, 236, 0.8) 100%
+  );
+  border-radius: var(--border-radius);
+  box-shadow: var(--neu-shadow);
+  padding: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Efectos premium */
+.gradient-bg {
+  background: linear-gradient(135deg, 
+    rgba(252, 228, 236, 0.8) 0%,
+    rgba(243, 229, 245, 0.6) 50%,
+    rgba(255, 243, 224, 0.8) 100%
+  );
+}
+
+.floating-particles {
+  position: relative;
+}
+
+.floating-particles::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 30% 30%, rgba(255, 64, 129, 0.05) 2px, transparent 2px),
+    radial-gradient(circle at 70% 70%, rgba(233, 30, 99, 0.05) 1px, transparent 1px);
+  background-size: 60px 60px, 40px 40px;
+  animation: particleFloat 20s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes particleFloat {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(10px, -10px) rotate(120deg); }
+  66% { transform: translate(-5px, 5px) rotate(240deg); }
+  100% { transform: translate(0, 0) rotate(360deg); }
+}
+
+.glow-effect {
+  position: relative;
+}
+
+.glow-effect::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, 
+    var(--color-accent), 
+    var(--color-primary), 
+    var(--color-secondary)
+  );
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.glow-effect:hover::before {
+  opacity: 0.3;
+}
+
+.headline-premium {
+  background: linear-gradient(135deg, 
+    var(--color-primary) 0%,
+    var(--color-accent) 50%,
+    var(--color-secondary) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 900;
+  text-shadow: none;
+}
+
+.subtitle-premium {
+  color: var(--color-accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+}
+
+.cta-button-premium {
+  background: linear-gradient(135deg, 
+    var(--color-primary) 0%,
+    var(--color-accent) 100%
+  );
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 1rem 2.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-decoration: none;
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: var(--neu-shadow);
+}
+
+.cta-button-premium::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.3), 
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.cta-button-premium:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: var(--neu-shadow-hover);
+}
+
+.cta-button-premium:hover::before {
+  left: 100%;
+}
+
+.autowrite::after {
+  content: '|';
+  color: var(--color-accent);
+  animation: cursor-blink 1s infinite;
+}
+
+@keyframes cursor-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+    font-size: 14px;
+  }
+  
+  .floating-particles::after {
+    animation-duration: 15s;
+  }
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, 
+    var(--color-primary), 
+    var(--color-accent)
+  );
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, 
+    var(--color-secondary), 
+    var(--color-primary)
+  );
+}
+
+::selection {
+  background: rgba(233, 30, 99, 0.2);
+  color: var(--color-secondary);
+}
+
+.skill-image-container
+{
+  width: 10dvh;
+  height: 5dvh;
+  margin-bottom: 1dvh;
+}

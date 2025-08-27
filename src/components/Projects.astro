@@ -1,0 +1,518 @@
+---
+import '../styles/lego-animations.css';
+---
+<section class="projects lego-card lego-block glow-effect" id="proyectos">
+  <h2 class="headline-premium lego-block">Experiencia</h2>
+  <div class="projects__grid lego-build-sequence">
+    <article class="project-card lego-block lego-card premium-card">
+      <div class="project-image lego-block">
+        <div class="image-placeholder lego-block">�</div>
+      </div>
+      <div class="project-content">
+        <h3 class="lego-block">Influencer - Univalle Sucre</h3>
+        <p class="lego-block">Gestión de contenido digital y comunicación estratégica para la universidad. Desarrollo de campañas y engagement con la comunidad estudiantil.</p>
+        <div class="project-tags lego-build-sequence">
+          <span class="tag lego-block">Marketing</span>
+          <span class="tag lego-block">Redes Sociales</span>
+          <span class="tag lego-block">Contenido</span>
+        </div>
+        <div class="project-period lego-block">2024 - Actualidad</div>
+      </div>
+    </article>
+    
+    <article class="project-card lego-block lego-card premium-card">
+      <div class="project-image lego-block">
+        <div class="image-placeholder lego-block">�</div>
+      </div>
+      <div class="project-content">
+        <h3 class="lego-block">Responsable de Marketing - Avior Corporation SRL</h3>
+        <p class="lego-block">Desarrollo e implementación de estrategias de marketing digital. Gestión de campañas publicitarias y análisis de métricas de rendimiento.</p>
+        <div class="project-tags lego-build-sequence">
+          <span class="tag lego-block">Marketing Digital</span>
+          <span class="tag lego-block">Estrategia</span>
+          <span class="tag lego-block">Análisis</span>
+        </div>
+        <div class="project-period lego-block">2024 - 2025</div>
+      </div>
+    </article>
+    
+    <article class="project-card lego-block lego-card premium-card">
+      <div class="project-image lego-block">
+        <div class="image-placeholder lego-block">�</div>
+      </div>
+      <div class="project-content">
+        <h3 class="lego-block">Certificaciones</h3>
+        <p class="lego-block">Formación continua en tecnologías emergentes: Cisco Networking, Oracle DB, Python y próximamente Cisco 2025.</p>
+        <div class="project-tags lego-build-sequence">
+          <span class="tag lego-block">Cisco</span>
+          <span class="tag lego-block">Oracle</span>
+          <span class="tag lego-block">Python</span>
+        </div>
+        <div class="project-period lego-block">2024 - 2025</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script>
+  // Usar AnimeJS desde CDN
+  const script = document.createElement('script');
+  script.src = 'https://animejs.com/lib/anime.min.js';
+  script.onload = function() {
+    initProjectsAnimations();
+  };
+  document.head.appendChild(script);
+
+  function initProjectsAnimations() {
+    // @ts-ignore
+    const anime = window.anime;
+
+    // Primero hacer los elementos listos para construir
+    const projectBlocks = document.querySelectorAll('.projects .lego-block');
+    projectBlocks.forEach(block => {
+      block.classList.add('ready-to-build');
+    });
+
+    // Observar cuando la sección entra en vista
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          // Animación de construcción LEGO
+          const projectBlocks = entry.target.querySelectorAll('.lego-block');
+          
+          projectBlocks.forEach((block, index) => {
+            setTimeout(() => {
+              block.classList.remove('ready-to-build');
+              block.classList.add('build-in', 'lego-snap');
+            }, index * 100);
+          });
+
+          // Animación avanzada de aparición de proyectos
+          if (anime) {
+            anime({
+              targets: '.project-card',
+              opacity: [0, 1],
+              scale: [0.7, 1],
+              translateY: [80, 0],
+              rotateX: [60, 0],
+              duration: 1000,
+              easing: 'easeOutExpo',
+              delay: anime.stagger(200, {start: 400})
+            });
+
+            anime({
+              targets: '.project-content h3, .project-content p, .tag, .project-link',
+              opacity: [0, 1],
+              translateX: [-30, 0],
+              duration: 600,
+              easing: 'easeOutQuad',
+              delay: anime.stagger(80, {start: 800})
+            });
+          }
+
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    const projectsSection = document.querySelector('.projects');
+    if (projectsSection) {
+      observer.observe(projectsSection);
+    }
+  }
+  
+  document.head.appendChild(script);
+</script>
+
+<style>
+.projects {
+  max-width: 1400px;
+  margin: 4rem auto;
+  padding: 4rem 3rem;
+  position: relative;
+  background: linear-gradient(135deg, 
+    rgba(252, 228, 236, 0.4) 0%,
+    rgba(243, 229, 245, 0.2) 50%,
+    rgba(255, 243, 224, 0.4) 100%
+  );
+  border-radius: 40px;
+  overflow: hidden;
+}
+
+.projects::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 25% 25%, rgba(255, 182, 193, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(255, 105, 180, 0.08) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.projects h2 {
+  text-align: center;
+  margin-bottom: 3rem;
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  color: var(--color-secondary);
+  text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+  position: relative;
+  z-index: 2;
+}
+
+.projects h2::after {
+  content: '🍓';
+  position: absolute;
+  right: -50px;
+  top: 0;
+  font-size: 2rem;
+  animation: strawberryBounce 2s ease-in-out infinite;
+}
+
+@keyframes strawberryBounce {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(15deg); }
+}
+
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 2.5rem;
+  margin-top: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.project-card {
+  background: linear-gradient(145deg, 
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(252, 228, 236, 0.8) 50%,
+    rgba(248, 187, 217, 0.7) 100%
+  );
+  border-radius: 30px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  cursor: pointer;
+  border: 2px solid rgba(233, 30, 99, 0.1);
+  box-shadow: 
+    15px 15px 40px rgba(233, 30, 99, 0.1),
+    -15px -15px 40px rgba(255, 255, 255, 0.8),
+    inset 5px 5px 10px rgba(255, 255, 255, 0.3),
+    inset -5px -5px 10px rgba(233, 30, 99, 0.05);
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(255, 182, 193, 0.1) 0%, 
+    rgba(255, 105, 180, 0.08) 50%,
+    rgba(233, 30, 99, 0.05) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  border-radius: 30px;
+}
+
+.project-card:hover::before {
+  opacity: 1;
+}
+
+.project-card:hover {
+  border-color: rgba(233, 30, 99, 0.3);
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 
+    20px 20px 50px rgba(233, 30, 99, 0.15),
+    -20px -20px 50px rgba(255, 255, 255, 0.9),
+    inset 8px 8px 15px rgba(255, 255, 255, 0.4),
+    inset -8px -8px 15px rgba(233, 30, 99, 0.1);
+}
+
+.project-image {
+  height: 200px;
+  background: linear-gradient(135deg, 
+    var(--color-primary) 0%, 
+    var(--color-accent) 50%,
+    var(--color-secondary) 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-image::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.2), 
+    transparent
+  );
+  transform: rotate(45deg);
+  animation: strawberryShimmer 3s infinite;
+}
+
+@keyframes strawberryShimmer {
+  0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+  100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+.image-placeholder {
+  font-size: 4rem;
+  opacity: 0.9;
+  z-index: 1;
+  position: relative;
+  filter: drop-shadow(2px 2px 8px rgba(233, 30, 99, 0.2));
+}
+
+.project-content {
+  padding: 2.5rem 2rem;
+  background: linear-gradient(145deg, 
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(252, 228, 236, 0.6) 100%
+  );
+}
+
+.project-content h3 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, 
+    var(--color-primary) 0%,
+    var(--color-accent) 50%,
+    var(--color-secondary) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+}
+
+.project-content p {
+  color: var(--color-text-secondary);
+  margin-bottom: 1.8rem;
+  line-height: 1.6;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+}
+
+.tag {
+  background: linear-gradient(135deg, 
+    var(--color-primary) 0%,
+    var(--color-accent) 50%,
+    var(--color-secondary) 100%
+  );
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 
+    5px 5px 15px rgba(233, 30, 99, 0.2),
+    -2px -2px 8px rgba(255, 255, 255, 0.8);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.tag::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.3), 
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.tag:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 
+    8px 8px 20px rgba(233, 30, 99, 0.3),
+    -3px -3px 10px rgba(255, 255, 255, 0.9);
+}
+
+.tag:hover::before {
+  left: 100%;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(135deg, 
+    var(--color-primary) 0%,
+    var(--color-accent) 50%,
+    var(--color-secondary) 100%
+  );
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.4s ease;
+  box-shadow: 
+    10px 10px 25px rgba(233, 30, 99, 0.2),
+    -5px -5px 15px rgba(255, 255, 255, 0.8),
+    inset 2px 2px 5px rgba(255, 255, 255, 0.3);
+  position: relative;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.project-period {
+  background: linear-gradient(135deg, 
+    var(--color-accent) 0%,
+    var(--color-secondary) 100%
+  );
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 
+    5px 5px 15px rgba(233, 30, 99, 0.2),
+    -2px -2px 8px rgba(255, 255, 255, 0.8);
+  margin-top: 1rem;
+}
+
+.project-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.3), 
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.project-link:hover::before {
+  left: 100%;
+}
+
+.project-link:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 
+    15px 15px 35px rgba(233, 30, 99, 0.3),
+    -8px -8px 20px rgba(255, 255, 255, 0.9),
+    inset 3px 3px 8px rgba(255, 255, 255, 0.4);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+@media (max-width: 768px) {
+  .projects {
+    padding: 3rem 2rem;
+    margin: 2rem 1rem;
+    border-radius: 30px;
+  }
+  
+  .projects h2 {
+    font-size: 2.5rem;
+  }
+  
+  .projects h2::after {
+    position: static;
+    margin-left: 15px;
+  }
+  
+  .projects__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .project-card {
+    border-radius: 25px;
+  }
+  
+  .project-content {
+    padding: 2rem 1.5rem;
+  }
+  
+  .image-placeholder {
+    font-size: 3rem;
+  }
+  
+  .project-content h3 {
+    font-size: 1.4rem;
+  }
+  
+  .project-content p {
+    font-size: 1rem;
+  }
+  
+  .tag {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+  
+  .project-link {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .projects {
+    padding: 2rem 1.5rem;
+  }
+  
+  .projects h2 {
+    font-size: 2rem;
+  }
+  
+  .projects__grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .project-content {
+    padding: 1.8rem 1.2rem;
+  }
+  
+  .image-placeholder {
+    font-size: 2.5rem;
+  }
+  
+  .project-content h3 {
+    font-size: 1.3rem;
+  }
+  
+  .project-tags {
+    gap: 0.6rem;
+  }
+}
+</style>

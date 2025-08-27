@@ -1,0 +1,59 @@
+---
+import '../styles/hero.css';
+import '../styles/lego-animations.css';
+---
+<section class="hero gradient-bg floating-particles">
+  <div class="hero__content">
+    <h1 class="headline-premium autowrite" id="hero-title"></h1>
+    <p class="hero__subtitle subtitle-premium lego-block">Estudiante Universitaria | Marketing & Comunicación Digital</p>
+    <div class="hero__desc lego-block">
+      <p class="hero__desc-text">¡Hola! Soy estudiante universitaria con pasión por los sistemas, marketing, producción audiovisual y comunicación digital. Me destaco por mi creatividad, liderazgo y trabajo en equipo, buscando siempre generar soluciones innovadoras con impacto.</p>
+      <div class="hero__img lego-block">
+        <div class="avatar-placeholder">👩‍🎓</div>
+      </div>
+    </div>
+    <a href="#contacto" class="hero__cta cta-button-premium glow-effect lego-block">Ver contacto</a>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const title = document.getElementById('hero-title');
+    const text = '¡Hola! Soy una estudiante universitaria';
+    let index = 0;
+    
+    // Autowrite effect - simple y directo
+    function typeWriter() {
+      if (index < text.length && title) {
+        title.textContent += text.charAt(index);
+        index++;
+        setTimeout(typeWriter, 100);
+      }
+    }
+
+    // Iniciar autowrite inmediatamente
+    if (title) {
+      typeWriter();
+    }
+
+    // Cargar AnimeJS y activar animaciones LEGO
+    if (!window.anime) {
+      const script = document.createElement('script');
+      script.src = 'https://animejs.com/lib/anime.min.js';
+      script.onload = () => {
+        // Activar animación LEGO para todos los bloques
+        document.querySelectorAll('.lego-block').forEach((block, index) => {
+          block.classList.add('ready-to-build');
+          setTimeout(() => block.classList.add('build-in'), index * 200);
+        });
+      };
+      document.head.appendChild(script);
+    } else {
+      // Activar animación LEGO para todos los bloques
+      document.querySelectorAll('.lego-block').forEach((block, index) => {
+        block.classList.add('ready-to-build');
+        setTimeout(() => block.classList.add('build-in'), index * 200);
+      });
+    }
+  });
+</script>
